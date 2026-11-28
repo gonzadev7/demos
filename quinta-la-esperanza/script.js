@@ -27,4 +27,16 @@
     new IntersectionObserver(function(en){vistoPortada=en[0].isIntersecting;act()}).observe(document.getElementById('cta-portada'));
     new IntersectionObserver(function(en){vistoCierre=en[0].isIntersecting;act()},{threshold:.3}).observe(document.getElementById('contacto'));
   }
+
+  // Ampliar fotos al tocarlas
+  var lb=document.createElement('div');lb.className='lb';lb.hidden=true;
+  lb.innerHTML='<button class="lb-x" aria-label="Cerrar">Cerrar</button><img alt="">';
+  document.body.appendChild(lb);
+  var lbi=lb.querySelector('img');
+  document.querySelectorAll('.galeria img').forEach(function(im){
+    im.style.cursor='zoom-in';
+    im.addEventListener('click',function(){lbi.src=im.src;lbi.alt=im.alt;lb.hidden=false});
+  });
+  lb.addEventListener('click',function(){lb.hidden=true});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.hidden=true});
 })();
