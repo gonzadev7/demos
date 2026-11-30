@@ -1,0 +1,160 @@
+/* Vero Santana · paleta de su feed: bordó del traje, rosa empolvado y frambuesa de sus destacadas, crema de la pared y rojo de los zapatos como único acento */
+:root {
+  --vino: #4a2230;
+  --vino-osc: #3a1824;
+  --frambuesa: #a8506a;
+  --rosa: #ecd3d6;
+  --rosa-claro: #f6e8e8;
+  --crema: #fbf5f1;
+  --rojo: #b32436;
+  --texto: #2f1d24;
+  --suave: #6c5159;
+  --linea: #e4cfd2;
+  --alto: 64px;
+  --radio: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--alto); }
+body { margin: 0; background: var(--crema); color: var(--texto); font: 400 1.0625rem/1.7 'Karla', system-ui, sans-serif; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { font-family: 'Bodoni Moda', Georgia, serif; font-weight: 400; line-height: 1.16; color: var(--vino); margin: 0 0 .6em; }
+h1 { font-size: clamp(2.2rem, 4.8vw, 3.6rem); }
+h1 em { font-style: italic; color: var(--frambuesa); }
+h2 { font-size: clamp(1.75rem, 3.3vw, 2.5rem); }
+h3 { font-size: 1.3rem; }
+p { margin: 0 0 1em; }
+.etiqueta { font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--frambuesa); font-weight: 700; margin-bottom: .8em; }
+.contenedor { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+main > section { padding: 88px 0; }
+.titulo-seccion { max-width: 640px; margin-bottom: 40px; }
+.titulo-seccion.centrado { margin-inline: auto; text-align: center; }
+
+/* Encabezado: sólido en bordó, vidrio esmerilado al scrollear */
+.encabezado { position: fixed; inset: 0 0 auto; z-index: 20; background: var(--vino); border-bottom: 1px solid rgba(236, 211, 214, .55); transition: background .25s, backdrop-filter .25s; }
+.encabezado.vidrio { background: rgba(74, 34, 48, .66); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); }
+.cinta { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: var(--alto); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.marca { color: #fff; text-decoration: none; font: 400 1.35rem 'Bodoni Moda', serif; display: flex; flex-direction: column; justify-content: center; min-height: 44px; line-height: 1.1; }
+.marca small { font: 500 .68rem 'Karla', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--rosa); margin-top: 3px; }
+nav { display: flex; gap: 28px; }
+nav a { color: #fff; text-decoration: none; font-weight: 500; font-size: .97rem; padding: 12px 0; border-bottom: 2px solid transparent; }
+nav a:hover, nav a:focus-visible { border-bottom-color: var(--rosa); }
+.menu-btn { display: none; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 30px; border: 0; border-radius: 999px; background: var(--vino); color: #fff; font: 700 1rem 'Karla', sans-serif; cursor: pointer; transition: background .2s, transform .2s; box-shadow: 0 10px 22px -12px rgba(74, 34, 48, .8); }
+.btn:hover { background: var(--frambuesa); transform: translateY(-2px); }
+.btn.claro { background: var(--rosa); color: var(--vino); box-shadow: none; }
+.btn.claro:hover { background: #fff; }
+.btn-texto { display: inline-flex; align-items: center; min-height: 48px; color: var(--vino); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--rojo); }
+.nota { font-size: .92rem; margin: 14px 0 0; color: var(--suave); }
+
+/* Portada */
+.portada { padding: calc(var(--alto) + 56px) 0 48px; background: linear-gradient(180deg, var(--rosa-claro), var(--crema) 70%); }
+.portada-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+.bajada { font-size: 1.2rem; max-width: 30em; color: var(--suave); }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; }
+.foto-portada { margin: 0; }
+.foto-portada img { width: 100%; max-width: 380px; margin-left: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 200px 200px var(--radio) var(--radio); box-shadow: 0 30px 50px -30px rgba(74, 34, 48, .6); }
+.datos { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); background: #fff; border: 1px solid var(--linea); border-radius: var(--radio); }
+.datos li { padding: 18px 24px; display: flex; flex-direction: column; }
+.datos li + li { border-left: 1px solid var(--linea); }
+.datos b { font: 500 1.15rem 'Bodoni Moda', serif; color: var(--vino); }
+.datos span { font-size: .86rem; color: var(--suave); }
+
+/* Ahora te toca a vos */
+.ahora { background: var(--vino); color: #fff; }
+.ahora .etiqueta { color: var(--rosa); }
+.ahora h2 { color: #fff; max-width: 15em; }
+.cambios { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.cambios li { border-top: 1px solid rgba(236, 211, 214, .5); padding-top: 18px; }
+.cambios .num { display: block; font: italic 400 1.6rem 'Bodoni Moda', serif; color: var(--rosa); margin-bottom: 8px; }
+.cambios p { font: 400 1.35rem/1.35 'Bodoni Moda', serif; margin: 0; }
+.lema { margin: 44px 0 0; font: italic 400 clamp(1.6rem, 3vw, 2.3rem) 'Bodoni Moda', serif; color: var(--rosa); }
+
+/* Propuestas: índice con panel */
+.indice { display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: start; }
+.pestanas { display: flex; flex-direction: column; gap: 8px; }
+.pestana { text-align: left; min-height: 52px; padding: 12px 20px; border: 1px solid var(--linea); border-radius: 12px; background: #fff; color: var(--vino); font: 700 1rem 'Karla', sans-serif; cursor: pointer; transition: background .2s, color .2s; }
+.pestana:hover { background: var(--rosa-claro); }
+.pestana.activa { background: var(--vino); color: #fff; border-color: var(--vino); }
+.paneles { background: var(--rosa-claro); border-radius: var(--radio); padding: 36px; min-height: 240px; border-left: 6px solid var(--rojo); }
+.panel[hidden] { display: none; }
+.panel h3 { font-size: 1.6rem; }
+.detalle { color: var(--suave); font-size: .98rem; margin: 0; }
+
+/* Sobre Vero */
+.vero { background: var(--rosa); }
+.vero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.cita { margin: 0; padding: 36px; background: var(--vino); color: #fff; border-radius: var(--radio); }
+.cita p { font: italic 400 clamp(1.4rem, 2.6vw, 2rem)/1.3 'Bodoni Moda', serif; margin-bottom: 16px; }
+.cita cite { font: 700 .85rem 'Karla', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--rosa); font-style: normal; }
+.firma { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+.firma .redondo { flex: none; width: 76px; height: 76px; border-radius: 50%; overflow: hidden; border: 3px solid var(--vino); background: var(--vino); }
+.firma .redondo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.14); }
+.firma > span:last-child { display: flex; flex-direction: column; font-size: .92rem; color: var(--suave); line-height: 1.4; }
+.firma b { color: var(--vino); font-size: 1rem; }
+
+/* Pasos */
+.pasos ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; counter-reset: p; }
+.pasos li { background: #fff; border: 1px solid var(--linea); border-radius: var(--radio); padding: 32px 28px; }
+.num { display: inline-flex; }
+.pasos .num { align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--vino); color: #fff; font: 500 1.2rem 'Bodoni Moda', serif; margin-bottom: 16px; }
+.pasos p { margin: 0; color: var(--suave); }
+
+/* Cierre con foto de fondo y velo */
+.contacto { position: relative; padding: 0 !important; color: #fff; text-align: center; background: linear-gradient(rgba(58, 24, 36, .82), rgba(58, 24, 36, .88)), url('camino.jpg') center / cover no-repeat; display: flex; flex-direction: column; }
+.contacto > .contenedor { padding-top: 96px; padding-bottom: 56px; }
+.contacto h2 { color: #fff; max-width: 14em; margin-inline: auto; }
+.contacto p { max-width: 32em; margin-inline: auto; color: var(--rosa-claro); }
+.contacto .nota { color: var(--rosa); }
+.contacto address { font-style: normal; margin-top: 32px; color: var(--rosa); font-size: .98rem; }
+.pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 18px 24px; font-size: .88rem; border-top: 1px solid rgba(236, 211, 214, .35); color: var(--rosa); max-width: 1120px; width: 100%; margin: 0 auto; }
+.pie a { color: #fff; display: inline-block; padding: 12px 0; }
+
+.flotante { display: none; }
+
+@media (max-width: 900px) {
+  .portada-grid, .vero-grid { gap: 36px; }
+  .indice { grid-template-columns: 1fr; }
+  .pestanas { flex-direction: row; flex-wrap: wrap; }
+}
+
+@media (max-width: 760px) {
+  main > section { padding: 56px 0; min-height: calc(100vh - var(--alto)); min-height: calc(100svh - var(--alto)); display: flex; flex-direction: column; justify-content: center; }
+  .contenedor { padding: 0 20px; }
+  .menu-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid rgba(255, 255, 255, .6); border-radius: 8px; background: transparent; color: #fff; font: 700 .95rem 'Karla', sans-serif; cursor: pointer; }
+  nav { display: none; position: absolute; top: var(--alto); left: 0; right: 0; flex-direction: column; gap: 0; background: var(--vino); padding: 8px 20px 16px; }
+  nav.abierto { display: flex; }
+  nav a { padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .15); }
+  .portada { padding: calc(var(--alto) + 24px) 0 40px !important; min-height: 100vh; min-height: 100svh; }
+  .portada-grid { grid-template-columns: 1fr; gap: 20px; text-align: center; }
+  .foto-portada { order: -1; }
+  .foto-portada img { max-width: 190px; margin: 0 auto; aspect-ratio: 1 / 1; object-position: 50% 22%; border-radius: 50%; border: 4px solid var(--rosa); }
+  h1 { font-size: 2rem; }
+  .bajada { margin-inline: auto; font-size: 1.05rem; }
+  .acciones { flex-direction: column; align-items: stretch; gap: 8px; margin-top: 20px; }
+  .acciones .btn { width: 100%; }
+  .btn-texto { justify-content: center; border-bottom: 0; text-decoration: underline; text-decoration-color: var(--rojo); text-underline-offset: 6px; }
+  .datos { grid-template-columns: 1fr; margin-top: 24px; text-align: left; }
+  .datos li { padding: 12px 20px; }
+  .datos li + li { border-left: 0; border-top: 1px solid var(--linea); }
+  .ahora { text-align: center; }
+  .ahora h2 { margin-inline: auto; }
+  .cambios { grid-template-columns: 1fr; gap: 20px; }
+  .cambios p { font-size: 1.25rem; }
+  .titulo-seccion { margin-bottom: 28px; text-align: center; }
+  .pestanas { flex-direction: column; }
+  .paneles { padding: 24px 20px; min-height: 0; }
+  .vero-grid, .pasos ol { grid-template-columns: 1fr; gap: 20px; }
+  .vero-grid { text-align: center; }
+  .cita { padding: 28px 22px; }
+  .firma { justify-content: center; text-align: left; }
+  .pasos li { padding: 24px 22px; text-align: center; }
+  .pasos .num { margin: 0 auto 14px; }
+  .contacto { min-height: calc(100svh - var(--alto)); justify-content: center; }
+  .contacto > .contenedor { padding-top: 56px; padding-bottom: 32px; }
+  .contacto .btn { width: 100%; max-width: 360px; }
+  .pie { justify-content: center; padding: 0 20px; }
+  .pie span:first-child { display: none; }
+  .flotante { display: flex; align-items: center; justify-content: center; position: fixed; left: 16px; right: 16px; bottom: 16px; min-height: 52px; border-radius: 999px; background: var(--vino); color: #fff; text-decoration: none; font-weight: 700; z-index: 15; box-shadow: 0 10px 24px -10px rgba(58, 24, 36, .7); transition: opacity .2s, transform .2s; }
+  .flotante.oculta { opacity: 0; transform: translateY(20px); pointer-events: none; }
+}
