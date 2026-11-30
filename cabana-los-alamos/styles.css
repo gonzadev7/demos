@@ -1,0 +1,115 @@
+:root{
+  --oliva:#6c6838; --oliva-osc:#4d4a26; --crema:#f4efe2; --madera:#4a2e1b; --miel:#d79a4a; --miel-osc:#c08434;
+  --tinta:#2b2418; --gris:#625a48;
+  --hh:60px;
+  --display:"Gloock",Georgia,serif;
+  --texto:"Work Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hh)}
+body{font:400 17px/1.55 var(--texto);color:var(--tinta);background:var(--crema);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--miel);outline-offset:3px}
+
+/* Encabezado: oliva al inicio, vidrio esmerilado al scrollear */
+.top{position:fixed;inset:0 0 auto 0;height:var(--hh);z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:var(--oliva);color:#fff;border-bottom:1px solid rgba(244,239,226,.5);transition:background .25s,backdrop-filter .25s}
+.top.scrolled{background:rgba(77,74,38,.78);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
+.marca{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;min-height:44px;font:400 clamp(18px,5vw,23px)/1.05 var(--display);text-decoration:none;margin-right:12px}
+.nav{display:flex;align-items:center;gap:26px}
+.nav a{text-decoration:none;font-weight:500;font-size:15px}
+.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.nav .nav-cta{background:var(--miel);color:#1d1409;padding:10px 18px;border-radius:999px;font-weight:700}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.6);color:#fff;font:500 15px var(--texto);padding:0 16px;height:44px;border-radius:999px;cursor:pointer}
+
+.sec{min-height:100svh;padding:calc(var(--hh) + 28px) 20px 56px;display:flex;align-items:center}
+.wrap{max-width:1000px;margin:0 auto;width:100%}
+h2{font:400 clamp(34px,5.4vw,58px)/1.04 var(--display);color:var(--madera);max-width:18ch;text-wrap:balance}
+.sub{margin:12px 0 24px;color:var(--gris);max-width:52ch}
+.nota{margin-top:18px;font-size:14px;color:var(--gris);max-width:62ch}
+
+/* Portada: foto a sangre con velo */
+.portada{position:relative;background:#2a2412 url(img/portada.jpg) center 60%/cover;color:#fff;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:28px;padding-bottom:48px;overflow:hidden}
+.portada::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,30,12,.55),rgba(35,30,12,.35) 40%,rgba(28,22,8,.88))}
+.portada-in{position:relative;max-width:1100px;margin:0 auto;width:100%}
+.perfil{display:block;width:88px;height:88px;border-radius:50%;margin-bottom:22px;border:2px solid rgba(255,255,255,.7)}
+.lugar{font-weight:500;font-size:15px;letter-spacing:.05em;text-transform:uppercase;opacity:.92;margin-bottom:14px}
+h1{text-shadow:0 2px 18px rgba(0,0,0,.45);font:400 clamp(34px,6.4vw,68px)/1.05 var(--display);max-width:18ch;text-wrap:balance}
+.bajada{font-size:clamp(17px,2vw,20px);max-width:44ch;margin:18px 0 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:var(--miel);color:#1d1409;border:2px solid var(--miel);border-radius:999px;font:700 17px var(--texto);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--miel-osc);border-color:var(--miel-osc)}
+.btn-grande{min-height:60px;padding:0 40px;font-size:19px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.datos{position:relative;display:flex;flex-wrap:wrap;max-width:1100px;margin:0 auto;width:100%;border-top:1px solid rgba(255,255,255,.55)}
+.datos div{padding:14px 0 0;margin-right:36px}
+.datos dt{font-size:14px;opacity:.85}
+.datos dd{font:400 22px/1.15 var(--display);margin-top:2px}
+
+/* Adentro: tres fotos */
+.trio{display:grid;grid-template-columns:1fr 1.25fr;grid-template-rows:1fr 1fr;gap:14px;margin-top:8px}
+.trio .f1{grid-row:1/3}
+.galeria{margin:0;position:relative;overflow:hidden;border-radius:14px}
+.galeria img{display:block;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.trio .galeria{min-height:200px}
+.trio .f1{height:clamp(380px,62vh,560px)}
+.trio .f2,.trio .f3{height:clamp(183px,30vh,273px)}
+figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;font:400 18px/1.1 var(--display);color:#fff;background:linear-gradient(180deg,transparent,rgba(30,18,8,.78));pointer-events:none}
+
+/* Afuera: mosaico sobre madera */
+.afuera{background:var(--madera);color:#fff}
+.afuera h2{color:#fff}
+.afuera .sub{color:#e8dcc6}
+.mosaico{display:grid;grid-template-columns:1fr 1.3fr 1fr;grid-template-rows:repeat(2,clamp(150px,24vh,230px));gap:12px;margin-top:8px}
+.mosaico .m1{grid-row:1/3}
+.mosaico .m2{grid-column:2}
+.mosaico .m3{grid-column:3;grid-row:1/3}
+.mosaico .m4{grid-column:2;grid-row:2}
+
+/* Pasos */
+.secuencia{list-style:none;padding:0;margin:26px 0 8px;counter-reset:p;max-width:820px}
+.secuencia li{counter-increment:p;display:grid;grid-template-columns:70px 1fr;grid-template-rows:auto auto;column-gap:16px;padding:18px 0;border-bottom:1px solid rgba(74,46,27,.25)}
+.secuencia li:first-child{border-top:2px solid var(--madera)}
+.secuencia li::before{content:counter(p);grid-row:1/3;font:400 58px/.95 var(--display);color:var(--oliva)}
+.secuencia b{font:400 24px/1.15 var(--display);color:var(--madera)}
+.secuencia span{color:var(--gris)}
+
+/* Cierre con la pileta al atardecer */
+.cierre{position:relative;align-items:stretch;background:#1c1210 url(img/cabana.jpg) center 60%/cover;color:#fff}
+.cierre::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,15,8,.62),rgba(25,15,8,.72) 50%,rgba(20,12,6,.92))}
+.cierre .wrap{position:relative;display:flex;flex-direction:column}
+.llamado{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.cierre h2{color:#fff}
+.cierre .sub{color:#f1e8d6}
+.cierre .nota{color:#fff;background:rgba(0,0,0,.3);padding:10px 14px;border-radius:10px}
+address{font-style:normal;margin-top:26px;font-weight:500}
+.pie{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 1.5rem;margin-top:2.5rem;padding-top:.5rem;border-top:1px solid rgba(255,255,255,.25);font-size:13.5px;color:rgba(255,255,255,.82)}
+.pie a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+
+.flotante{position:fixed;right:16px;bottom:16px;z-index:15;min-height:52px;padding:0 24px;display:none;align-items:center;background:var(--miel);color:#1d1409;border-radius:999px;font:700 16px var(--texto);text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .2s,transform .2s}
+.flotante.on{opacity:1;pointer-events:auto;transform:none}
+
+.lb{position:fixed;inset:0;z-index:50;background:rgba(18,10,4,.94);display:flex;align-items:center;justify-content:center;padding:16px}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:88vh;border-radius:10px;object-fit:contain}
+.lb-x{position:absolute;top:12px;right:12px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#fff;color:#222;font:700 16px var(--texto);cursor:pointer}
+
+@media (max-width:760px){
+  .menu-btn{display:inline-block}
+  .nav{position:fixed;top:var(--hh);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--oliva-osc);padding:8px 20px 20px;transform:translateY(-130%);transition:transform .25s;visibility:hidden}
+  .nav.open{transform:none;visibility:visible}
+  .nav a{padding:14px 0;font-size:18px;border-bottom:1px solid rgba(255,255,255,.2)}
+  .nav .nav-cta{margin-top:14px;text-align:center;border:0}
+  .perfil{width:72px;height:72px;margin-bottom:16px}
+  .datos dd{font-size:18px}
+  .datos div{margin-right:20px}
+  .trio{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
+  .trio .f1{grid-column:1/3;grid-row:auto;height:clamp(240px,40vh,340px)}
+  .trio .f2,.trio .f3{height:clamp(150px,24vh,210px)}
+  .mosaico{grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,clamp(150px,25vh,230px))}
+  .mosaico .m1,.mosaico .m2,.mosaico .m3,.mosaico .m4{grid-row:auto;grid-column:auto}
+  .flotante{display:inline-flex}
+  .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .flotante,.top,.nav{transition:none}
+}
