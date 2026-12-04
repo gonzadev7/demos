@@ -1,0 +1,142 @@
+/* Complejo Las Lechuzas · "noche de campo": azul noche (la lechuza y la foto nocturna), paja, madera, papel. Young Serif + Karla */
+:root{
+  --fondo:#f4efe4; --papel:#fbf8f1; --tinta:#1b2330; --gris:#556070;
+  --marca:#1e2c40; --marca-osc:#142033; --paja:#d4ad5f; --paja-osc:#a9832f; --madera:#7a4a2b;
+  --hh:60px;
+  --display:"Young Serif",Georgia,serif;
+  --texto:Karla,system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hh)}
+body{font:400 17px/1.6 var(--texto);color:var(--tinta);background:var(--fondo);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--paja);outline-offset:3px}
+
+/* Encabezado: azul noche sólido, vidrio al scrollear, sin botón de contacto */
+.top{position:fixed;inset:0 0 auto 0;height:var(--hh);z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:var(--marca-osc);color:#fff;border-bottom:1px solid rgba(212,173,95,.55);transition:background .25s}
+.top.scrolled{background:rgba(20,32,51,.78);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
+.marca{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;min-height:44px;font:400 23px/1 var(--display);color:inherit;text-decoration:none;margin-right:12px}
+.nav{display:flex;gap:26px}
+.nav a{color:inherit;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{color:var(--paja)}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.6);color:#fff;font:600 15px var(--texto);padding:0 16px;height:44px;border-radius:999px;cursor:pointer}
+@media (max-width:900px){
+  .menu-btn{display:block}
+  .nav{position:fixed;inset:var(--hh) 0 auto 0;flex-direction:column;gap:0;padding:8px 20px 20px;background:var(--marca-osc);display:none}
+  .nav.open{display:flex}
+  .nav a{padding:6px 0;font-size:18px}
+}
+
+/* Secciones a pantalla completa */
+.sec{min-height:100svh;padding:calc(var(--hh) + 32px) 20px 56px;display:flex;align-items:center}
+.wrap{width:100%;max-width:1120px;margin:0 auto}
+.pre{font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--paja-osc);margin-bottom:12px}
+h2{font:400 clamp(30px,4.6vw,52px)/1.1 var(--display);max-width:20ch;text-wrap:balance}
+h3{font:400 24px/1.2 var(--display)}
+.sub{margin:16px 0 24px;color:var(--gris);max-width:52ch}
+.nota{margin-top:18px;font-size:14px;max-width:64ch}
+
+/* Portada */
+.portada{position:relative;color:#fff;background:linear-gradient(180deg,rgba(20,32,51,.55),rgba(20,32,51,.25) 40%,rgba(20,32,51,.75)),url(portada.jpg) center 60%/cover no-repeat}
+.portada-in{width:100%;max-width:1120px;margin:0 auto}
+.lugar{font-weight:700;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--paja)}
+h1{font:400 clamp(36px,min(6.4vw,9svh),74px)/1.05 var(--display);max-width:16ch;text-wrap:balance;margin:10px 0 16px;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.bajada{max-width:48ch;font-size:19px;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.ctas{margin-top:28px}
+.datos{list-style:none;display:flex;flex-wrap:wrap;gap:10px 0;margin-top:44px;padding-top:18px;border-top:1px solid rgba(212,173,95,.6);max-width:720px}
+.datos li{flex:1 1 33%;min-width:150px;padding-right:16px;font-size:15px}
+.datos b{display:block;font:400 30px/1.1 var(--display);color:var(--paja)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;background:var(--paja);color:var(--marca-osc);border:2px solid var(--paja);border-radius:6px;font:700 17px var(--texto);text-decoration:none;cursor:pointer}
+.btn:hover{background:#e2c07a;border-color:#e2c07a}
+.btn-grande{min-height:58px;font-size:18px}
+
+/* El campo */
+.campo{background:var(--papel)}
+.campo-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{padding:8px 14px;border:1px solid var(--paja-osc);border-radius:6px;font-weight:600;font-size:15px;color:var(--madera)}
+.campo-foto img{border-radius:4px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.campo-foto figcaption{margin-top:10px;color:var(--gris);font-size:14px}
+
+/* Las cabañas, sobre azul noche */
+.cabanas{background:var(--marca);color:#fff}
+.cabanas .sub{color:rgba(255,255,255,.82)}
+.cabanas .pre{color:var(--paja)}
+.cab-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.cab-fotos{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:end}
+.cab-fotos img{width:100%;object-fit:cover;border-radius:4px}
+.cf-1{aspect-ratio:1/1.04}
+.cf-2{aspect-ratio:3/4;margin-bottom:-28px}
+.lista{list-style:none;display:grid;gap:12px}
+.lista li{padding-left:22px;position:relative;color:rgba(255,255,255,.9)}
+.lista li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--paja)}
+.lista b{color:#fff}
+
+/* Un día: pestañas con panel */
+.dia{background:var(--fondo)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 20px}
+.tabs button{min-height:44px;padding:0 18px;border:1px solid var(--marca);background:transparent;color:var(--marca);border-radius:6px;font:700 15px var(--texto);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--marca);color:#fff}
+.panel{display:grid;grid-template-columns:1.3fr 1fr;gap:36px;align-items:center}
+.panel img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.panel-txt p{margin-top:12px;color:var(--gris);max-width:40ch}
+
+/* Pasos */
+.pasos{background:var(--papel)}
+.pasos-lista{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}
+.pasos-lista li{display:flex;gap:16px;align-items:flex-start;padding-top:18px;border-top:2px solid var(--paja)}
+.pasos-lista span{font:400 30px/1 var(--display);color:var(--madera);min-width:44px}
+.pasos-lista p{margin-top:6px;color:var(--gris)}
+
+/* Cierre con la cabaña de noche */
+.cierre{position:relative;flex-direction:column;justify-content:center;color:#fff;background:linear-gradient(rgba(20,32,51,.6),rgba(20,32,51,.82)),url(cierre.jpg) center/cover no-repeat}
+.cierre .pre{color:var(--paja)}
+.cierre .sub,.cierre .nota{color:rgba(255,255,255,.88)}
+.cierre address{font-style:normal;margin-top:28px;line-height:1.7}
+.pie{margin-top:56px;padding-top:18px;border-top:1px solid rgba(255,255,255,.3);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px}
+.pie a{color:inherit}
+
+/* Botón flotante */
+.flotante{position:fixed;right:16px;bottom:16px;z-index:15;min-height:52px;padding:0 22px;display:none;align-items:center;border-radius:999px;background:var(--paja);color:var(--marca-osc);font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transform:translateY(12px);transition:.25s}
+.flotante.on{opacity:1;pointer-events:auto;transform:none}
+
+@media (max-width:900px){
+  .flotante{display:inline-flex}
+  .campo-grid,.cab-grid,.panel{grid-template-columns:1fr;gap:28px}
+  .cab-txt{order:-1}
+  .cf-2{margin-bottom:0}
+  .pasos-lista{grid-template-columns:1fr;gap:20px}
+  .portada-in,.cierre .llamado,.cierre .wrap{text-align:center}
+  .portada h1,.bajada,.cierre h2,.cierre .sub{margin-left:auto;margin-right:auto}
+  .ctas .btn,.cierre .btn{width:100%}
+  .datos{justify-content:center;margin-top:32px}
+  .datos li{flex:1 1 30%;min-width:0;padding:0 6px;font-size:14px}
+  .datos b{font-size:24px}
+  .pie{justify-content:center;text-align:center}
+}
+@media (max-width:600px){
+  .tabs{display:grid;grid-template-columns:1fr 1fr}
+  .cab-fotos{grid-template-columns:1fr 1fr;align-items:stretch}
+  .cab-fotos img{aspect-ratio:1/1}
+}
+@media (max-width:400px){
+  .pie{margin-top:40px;padding-top:12px;gap:2px 16px;font-size:13px;line-height:1.4}
+}
+@media (min-width:901px){
+  .portada h1{max-width:22ch}
+  .datos{margin-top:32px}
+}
+@media (min-width:901px){
+  .panel img{aspect-ratio:auto;height:min(440px,calc(100svh - var(--hh) - 250px));min-height:240px}
+  .cf-1{height:min(420px,calc(100svh - var(--hh) - 140px));aspect-ratio:auto}
+  .cf-2{height:min(380px,calc(100svh - var(--hh) - 180px));aspect-ratio:auto;margin-bottom:0}
+  .portada{padding-bottom:28px}
+}
+@media (min-width:901px){
+  .sec{padding-top:calc(var(--hh) + 24px);padding-bottom:36px}
+  .cab-txt h2{font-size:clamp(28px,3.2vw,40px);max-width:22ch}
+  .lista{gap:8px}
+  .tabs{margin:18px 0 16px}
+}
