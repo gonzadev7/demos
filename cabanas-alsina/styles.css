@@ -1,0 +1,119 @@
+/* Cabañas de Alsina · moderno con contraste: verde agua oscuro (pileta), rojo cedro (cabañas), arena. Bitter + Space Grotesk */
+:root{
+  --fondo:#f5efe4; --tinta:#14262b; --gris:#4c5b5f;
+  --marca:#b4462a; --marca-osc:#8f3720;
+  --agua:#0e4a52; --agua-osc:#0a3439; --arena:#e8dcc6;
+  --hh:64px;
+  --display:'Bitter',Georgia,serif;
+  --texto:'Space Grotesk',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hh)}
+body{font:400 17px/1.6 var(--texto);color:var(--tinta);background:var(--fondo);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:3px solid var(--marca);outline-offset:3px}
+
+/* Encabezado: sólido verde agua, vidrio al scrollear, sin botón de contacto (11/11 y 20/11) */
+.top{position:fixed;inset:0 0 auto 0;height:var(--hh);z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:var(--agua-osc);color:#fff;border-bottom:1px solid rgba(255,255,255,.12);transition:background .25s}
+.top.scrolled{background:rgba(10,52,57,.62);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.marca{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;min-height:44px;font:700 22px/1 var(--display);color:inherit;text-decoration:none;margin-right:12px;letter-spacing:-.01em}
+.nav{display:flex;gap:28px}
+.nav a{color:inherit;text-decoration:none;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+.nav a:hover{border-bottom-color:var(--marca)}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.6);color:#fff;font:500 15px var(--texto);padding:0 16px;height:44px;border-radius:4px;cursor:pointer}
+@media (max-width:900px){
+  .menu-btn{display:block}
+  .nav{position:fixed;inset:var(--hh) 0 auto 0;flex-direction:column;gap:0;padding:8px 24px 20px;background:var(--agua-osc);display:none}
+  .nav.open{display:flex}
+  .nav a{padding:6px 0;font-size:18px}
+}
+
+/* Secciones a pantalla completa en celular */
+.sec{min-height:100svh;padding:calc(var(--hh) + 32px) 20px 56px;display:flex;align-items:center}
+.wrap{width:100%;max-width:1160px;margin:0 auto}
+.pre{font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--marca);margin-bottom:12px}
+h2{font:700 clamp(30px,4.6vw,52px)/1.1 var(--display);max-width:20ch;text-wrap:balance;letter-spacing:-.015em}
+.sub{margin:16px 0 24px;color:var(--gris);max-width:54ch}
+.nota{margin-top:18px;font-size:14px;max-width:64ch}
+
+/* Portada: la galería que mira a la pileta */
+.portada{position:relative;color:#fff;background:linear-gradient(180deg,rgba(10,52,57,.25),rgba(10,52,57,.78)),url(portada.jpg) 22% center/cover no-repeat;align-items:flex-end}
+@media (min-width:900px){.portada{background-position:center 40%}}
+.portada-in{width:100%;max-width:1160px;margin:0 auto;padding-bottom:4svh}
+.lugar{font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;display:inline-block;padding:6px 12px;background:var(--marca);border-radius:2px}
+h1{font:700 clamp(38px,min(7vw,10svh),82px)/1.02 var(--display);max-width:14ch;text-wrap:balance;margin:16px 0 16px;letter-spacing:-.02em;text-shadow:0 2px 18px rgba(0,0,0,.3)}
+.bajada{max-width:44ch;font-size:19px}
+.ctas{margin-top:28px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:var(--marca);color:#fff;border:2px solid var(--marca);border-radius:4px;font:700 17px var(--texto);text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:var(--marca-osc);border-color:var(--marca-osc)}
+.btn-grande{min-height:58px;font-size:18px}
+
+/* El lugar: texto + foto ancha del atardecer */
+.lugar-grid{display:grid;gap:36px;align-items:center}
+.datos{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--tinta)}
+.datos div{padding:14px 12px 0 0}
+.datos div+div{padding-left:14px;border-left:1px solid rgba(20,38,43,.2)}
+.datos dt{font:700 clamp(19px,2.2vw,26px)/1.1 var(--display);color:var(--agua)}
+.datos dd{font-size:14px;color:var(--gris);margin-top:4px}
+.lugar-foto img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;box-shadow:14px 14px 0 var(--arena)}
+.lugar-foto figcaption{margin-top:22px;font-size:14px;color:var(--gris)}
+@media (min-width:900px){
+  .lugar-grid{grid-template-columns:1fr 1.15fr;gap:64px}
+  .lugar-foto img{aspect-ratio:16/10}
+}
+
+/* Las cabañas: bento sobre verde agua */
+.cabanas-sec{background:var(--agua);color:#fff}
+.cabanas-sec .pre{color:#f0a487}
+.cabanas-sec .sub{color:rgba(255,255,255,.82)}
+.bento{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:10px;margin-top:8px}
+.bento figure{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:3/4}
+.bento img{width:100%;height:100%;object-fit:cover}
+.bento .b-ancha{grid-column:1/-1;aspect-ratio:16/9}
+.bento figcaption{position:absolute;left:0;bottom:0;right:0;padding:28px 12px 10px;font-weight:700;font-size:15px;background:linear-gradient(transparent,rgba(10,52,57,.85))}
+@media (min-width:900px){
+  .bento{grid-template-columns:1.1fr 1fr 1fr 1fr;grid-template-rows:260px 260px;gap:14px}
+  .bento figure,.bento .b-ancha{aspect-ratio:auto}
+  .bento .b-alta{grid-row:1/3}
+  .bento .b-ancha{grid-column:2/4}
+  .bento figure:nth-child(2){grid-column:2}
+  .bento figure:nth-child(3){grid-column:3}
+  .bento figure:nth-child(4){grid-row:2}
+  .bento figure:nth-child(5){grid-column:4;grid-row:1/3}
+  .bento figcaption{font-size:16px;padding:36px 16px 14px}
+}
+
+/* Con tu perro + cómo reservar */
+.mascotas-sec{background:var(--arena)}
+.mascotas-grid{display:grid;gap:32px;align-items:center}
+.mascotas-foto img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.pasos{list-style:none;counter-reset:p;display:grid;gap:14px;max-width:52ch}
+.pasos li{counter-increment:p;position:relative;padding:14px 16px 14px 64px;background:var(--fondo);border-left:4px solid var(--marca);border-radius:2px}
+.pasos li::before{content:counter(p);position:absolute;left:18px;top:50%;transform:translateY(-50%);font:700 28px/1 var(--display);color:var(--agua)}
+@media (min-width:900px){
+  .mascotas-grid{grid-template-columns:.9fr 1.1fr;gap:64px}
+  .mascotas-foto img{aspect-ratio:auto;height:min(620px,calc(100svh - var(--hh) - 88px))}
+  .pasos{gap:10px}
+  .pasos li{padding:11px 16px 11px 64px}
+  .mascotas-sec .sub{margin-bottom:18px}
+}
+
+/* Cierre con foto real de fondo (26/11), la pileta al atardecer, y pie modelo 25/11 adentro */
+.cierre{position:relative;flex-direction:column;justify-content:center;color:#fff;background:linear-gradient(rgba(10,52,57,.35),rgba(10,52,57,.78)),url(cierre.jpg) center/cover no-repeat;text-align:center}
+.cierre .wrap{display:flex;flex-direction:column;flex:1}
+.llamado{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cierre h2{margin:0 auto}
+.cierre .sub,.cierre .nota{color:rgba(255,255,255,.88);margin-left:auto;margin-right:auto}
+.cierre address{font-style:normal;margin-top:28px;line-height:1.7}
+.pie{margin-top:48px;padding-top:18px;border-top:1px solid rgba(255,255,255,.3);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px}
+.pie-credito{font-size:13px;opacity:.75}
+.pie a{color:inherit}
+@media (min-width:900px){
+  .pie{flex-direction:row;justify-content:space-between}
+}
+
+/* Botón flotante: aparece al salir el de la portada y se esconde en el cierre */
+.flotante{position:fixed;right:16px;bottom:16px;z-index:15;min-height:52px;padding:0 22px;display:inline-flex;align-items:center;border-radius:4px;background:var(--marca);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transform:translateY(12px);transition:.25s}
+.flotante.on{opacity:1;pointer-events:auto;transform:none}
+@media (min-width:900px){.flotante{display:none}}
