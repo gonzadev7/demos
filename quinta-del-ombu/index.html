@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 
@@ -29,9 +29,9 @@
 <section class="portada sec" id="inicio">
   <div class="portada-in">
     <p class="lugar">Zona oeste, Buenos Aires</p>
-    <h1>Un día de pileta y asado con la quinta para los tuyos</h1>
+    <h1>Un día de pileta y asado en la quinta para los tuyos</h1>
     <p class="bajada">Se alquila completa por el día: pileta, quincho con parrilla, parque y casa.</p>
-    <div class="ctas"><a class="btn btn-grande" id="cta-portada" href="#consulta">Consultar mi fecha</a><button type="button" class="btn btn-grande btn-claro" data-asistente>Hacé una pregunta</button></div>
+    <div class="ctas"><a class="btn btn-grande" id="cta-portada" href="#consulta">Consultar mi fecha</a></div>
     <ul class="datos">
       <li><b>30</b> personas como máximo</li>
       <li><b>9 a 20 h</b> horario</li>
@@ -145,38 +145,6 @@
 </main>
 
 <a class="flotante" id="flotante" href="#consulta">Consultar fecha</a>
-<div class="asis-teaser" id="asis-teaser" hidden>
-  <button type="button" class="asis-teaser-t" data-asistente>
-    <b>Respondo consultas las 24 h</b>
-    <span>Probame, contesto al instante.</span>
-  </button>
-  <button type="button" class="asis-teaser-x" id="asis-teaser-x" aria-label="Cerrar el aviso">&times;</button>
-</div>
-<button type="button" class="asis-fab" id="asis-fab" data-asistente aria-controls="asis" aria-expanded="false" aria-label="Abrir el asistente">
-  <span class="asis-emoji" aria-hidden="true">✨</span>
-  <span class="asis-cierra" aria-hidden="true">&times;</span>
-  <span class="asis-txt">Preguntale a la IA</span>
-</button>
-<div class="asis" id="asis" role="dialog" aria-label="Asistente de la Quinta del Ombú" hidden>
-  <header class="asis-bar">
-    <span class="asis-av" aria-hidden="true">🌳</span>
-    <div class="asis-quien"><b>Asistente de la quinta</b><small>Asistente virtual · responde al instante</small></div>
-    <button type="button" class="asis-x" id="asis-x" aria-label="Cerrar el asistente">&times;</button>
-  </header>
-  <div class="asis-lista" id="asis-lista" role="log" aria-live="polite"></div>
-  <div class="asis-chips" id="asis-chips">
-    <button type="button" data-q="¿Qué incluye?" data-r="La quinta completa: pileta de 8 x 4 m, quincho con parrilla y horno de barro, parque con arcos de fútbol y casa con cocina y 2 baños. Toallas, bebida y comida las traen ustedes.">¿Qué incluye?</button>
-    <button type="button" data-q="¿Cuántos podemos ir?" data-r="Hasta 30 personas, de 9 a 20 h. Va un solo grupo por día, así que la quinta queda para ustedes.">¿Cuántos podemos ir?</button>
-    <button type="button" data-q="¿Cómo se reserva?" data-r="Se escribe por WhatsApp con el día y cuántos son. La quinta confirma si está libre y cuánto sale, se deja una seña y el resto se paga al llegar.">¿Cómo se reserva?</button>
-    <button type="button" data-q="¿Y si llueve?" data-r="Si llueve, se cambia la fecha sin cargo.">¿Y si llueve?</button>
-  </div>
-  <form class="asis-form" id="asis-form" autocomplete="off">
-    <textarea id="asis-campo" rows="1" maxlength="700" placeholder="Escribí tu pregunta" aria-label="Escribí tu pregunta"></textarea>
-    <button type="submit" class="asis-enviar" id="asis-enviar" aria-label="Enviar"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 20.85 12 3.4 3.6 3.39 10.13 15.85 12 3.39 13.87z"/></svg></button>
-  </form>
-  <p class="asis-pie">Quinta de ejemplo: las respuestas las genera una IA. En tu web contesta con tus datos.</p>
-</div>
 <script src="script.js?v=1"></script>
-<script src="asistente.js?v=2"></script>
 </body>
 </html>
