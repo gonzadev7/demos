@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Quinta del Ombú · Zona oeste, Buenos Aires</title>
+<meta name="description" content="Quinta del Ombú en Zona oeste, Buenos Aires: quinta con pileta, quincho y parque para alquilar por el día.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="marca" href="#inicio">Quinta del Ombú</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menú</button>
+  <nav id="nav" class="nav">
+    <a href="#quinta">La quinta</a>
+    <a href="#ocasiones">Eventos</a>
+    <a href="#reservar">Cómo reservar</a>
+    <a href="#consulta">Consultar fecha</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+<section class="portada sec" id="inicio">
+  <div class="portada-in">
+    <p class="lugar">Zona oeste, Buenos Aires</p>
+    <h1>Un día de pileta y asado con la quinta para los tuyos</h1>
+    <p class="bajada">Se alquila completa por el día: pileta, quincho con parrilla, parque y casa.</p>
+    <div class="ctas"><a class="btn btn-grande" id="cta-portada" href="#consulta">Consultar mi fecha</a><button type="button" class="btn btn-grande btn-claro" data-asistente>Hacé una pregunta</button></div>
+    <ul class="datos">
+      <li><b>30</b> personas como máximo</li>
+      <li><b>9 a 20 h</b> horario</li>
+      <li><b>1</b> grupo por día</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="quinta">
+  <div class="wrap">
+    <p class="pre">La quinta</p>
+    <h2>Todo esto queda para tu grupo</h2>
+    <div class="chips" role="tablist" aria-label="Espacios">
+      <button role="tab" id="t-pileta" aria-controls="p-pileta" aria-selected="true">Pileta</button>
+      <button role="tab" id="t-quincho" aria-controls="p-quincho" aria-selected="false">Quincho</button>
+      <button role="tab" id="t-parque" aria-controls="p-parque" aria-selected="false">Parque</button>
+      <button role="tab" id="t-casa" aria-controls="p-casa" aria-selected="false">Casa</button>
+    </div>
+    <div class="panel" role="tabpanel" id="p-pileta" aria-labelledby="t-pileta">
+      <img src="img/pileta.jpg" alt="Pileta junto a la casa, con espacio alrededor" width="1200" height="800" loading="lazy">
+      <div><h3>Pileta con solárium</h3><ul class="lista"><li>Pileta de 8 por 4 metros</li><li>Reposeras y sombrillas</li><li>Ducha exterior</li></ul></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p-quincho" aria-labelledby="t-quincho" hidden>
+      <img src="img/quincho.jpg" alt="Carne asándose en la parrilla" width="1200" height="800" loading="lazy">
+      <div><h3>Quincho con parrilla</h3><ul class="lista"><li>Parrilla grande y horno de barro</li><li>Mesas y sillas para 30 personas</li><li>Heladera y freezer</li></ul></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p-parque" aria-labelledby="t-parque" hidden>
+      <img src="img/parque.jpg" alt="Parque con césped y arcos de fútbol" width="1200" height="800" loading="lazy">
+      <div><h3>Parque para correr</h3><ul class="lista"><li>Césped con arcos de fútbol</li><li>Árboles con sombra</li><li>Estacionamiento adentro del predio</li></ul></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p-casa" aria-labelledby="t-casa" hidden>
+      <img src="img/casa.jpg" alt="Living con hogar y techo de madera" width="1200" height="800" loading="lazy">
+      <div><h3>Casa equipada</h3><ul class="lista"><li>Living con hogar a leña</li><li>Cocina completa</li><li>2 baños</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec verde" id="ocasiones">
+  <div class="wrap dos">
+    <img src="img/mesa.jpg" alt="Mesa larga preparada al aire libre para una celebración" width="1200" height="800" loading="lazy">
+    <div>
+      <p class="pre">Eventos</p>
+      <h2>¿Qué venís a festejar?</h2>
+      <dl class="usos">
+        <dt>Cumpleaños</dt><dd>Mesa larga, parrilla y pileta en el mismo lugar.</dd>
+        <dt>Día en familia</dt><dd>Los chicos en el parque y los grandes a la sombra.</dd>
+        <dt>Fin de año de la empresa</dt><dd>El equipo junto, sin horarios de salón.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="reservar">
+  <div class="wrap">
+    <p class="pre">Cómo reservar</p>
+    <h2>Tres pasos y la fecha es tuya</h2>
+    <ol class="pasos">
+      <li><b>Nos escribís por WhatsApp</b> con el día y cuántos son.</li>
+      <li><b>Te confirmamos</b> si está libre y cuánto sale.</li>
+      <li><b>Dejás una seña</b> y el resto lo pagás al llegar.</li>
+    </ol>
+    <h3 class="saber">Para saber antes</h3>
+    <ul class="reglas">
+      <li><b>Mascotas</b> Sí, con aviso previo.</li>
+      <li><b>Música</b> Fuerte hasta las 20 horas.</li>
+      <li><b>Qué traer</b> Toallas, bebida y comida.</li>
+      <li><b>Si llueve</b> Se cambia la fecha sin cargo.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec arena" id="consulta">
+  <div class="wrap dos">
+    <form class="form" id="form">
+      <p class="pre">Consultar fecha</p>
+      <h2>Armá tu consulta en 10 segundos</h2>
+      <label for="fecha">¿Qué día?</label>
+      <input type="date" id="fecha">
+      <label for="personas">¿Cuántas personas?</label>
+      <input type="number" id="personas" min="1" max="30" inputmode="numeric" placeholder="Hasta 30">
+      <fieldset><legend>¿Para qué?</legend>
+        <label><input type="radio" name="motivo" value="un cumpleaños"><span>Cumpleaños</span></label>
+        <label><input type="radio" name="motivo" value="un día en familia"><span>Familia</span></label>
+        <label><input type="radio" name="motivo" value="un evento de la empresa"><span>Empresa</span></label>
+      </fieldset>
+    </form>
+    <div class="vista">
+      <p class="vista-t">Así llega el mensaje al WhatsApp de la quinta</p>
+      <p class="globo" id="globo" aria-live="polite"></p>
+      <a class="btn btn-grande" href="#" data-wa id="cta-consulta">Enviar por WhatsApp</a>
+      <p class="nota" id="nota-consulta" hidden>Botón de muestra: en la web real abre el WhatsApp con este mensaje ya escrito.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec cierre" id="contacto">
+  <div class="wrap">
+    <div class="llamado">
+      <h2>El próximo sábado de sol, en la quinta</h2>
+      <p class="sub">Escribinos con tu fecha y te decimos si está libre.</p>
+      <a class="btn btn-grande" href="#" data-wa id="cta-cierre">Escribir por WhatsApp</a>
+      <p class="nota" id="nota-wa" hidden>Botón de muestra: en la web real abre tu WhatsApp.</p>
+      <p class="muestra">Nombre, datos y fotos de muestra: en tu web van los tuyos.</p>
+    </div>
+    <footer class="pie">
+      <span class="pie-marca">Quinta del Ombú · Zona oeste, Buenos Aires</span>
+      <span class="pie-credito">Demo desarrollada por <a href="https://www.instagram.com/gondev.web/" target="_blank" rel="noopener">@gondev.web</a></span>
+    </footer>
+  </div>
+</section>
+</main>
+
+<a class="flotante" id="flotante" href="#consulta">Consultar fecha</a>
+<div class="asis-teaser" id="asis-teaser" hidden>
+  <button type="button" class="asis-teaser-t" data-asistente>
+    <b>Respondo consultas las 24 h</b>
+    <span>Probame, contesto al instante.</span>
+  </button>
+  <button type="button" class="asis-teaser-x" id="asis-teaser-x" aria-label="Cerrar el aviso">&times;</button>
+</div>
+<button type="button" class="asis-fab" id="asis-fab" data-asistente aria-controls="asis" aria-expanded="false" aria-label="Abrir el asistente">
+  <span class="asis-emoji" aria-hidden="true">✨</span>
+  <span class="asis-cierra" aria-hidden="true">&times;</span>
+  <span class="asis-txt">Preguntale a la IA</span>
+</button>
+<div class="asis" id="asis" role="dialog" aria-label="Asistente de la Quinta del Ombú" hidden>
+  <header class="asis-bar">
+    <span class="asis-av" aria-hidden="true">🌳</span>
+    <div class="asis-quien"><b>Asistente de la quinta</b><small>Asistente virtual · responde al instante</small></div>
+    <button type="button" class="asis-x" id="asis-x" aria-label="Cerrar el asistente">&times;</button>
+  </header>
+  <div class="asis-lista" id="asis-lista" role="log" aria-live="polite"></div>
+  <div class="asis-chips" id="asis-chips">
+    <button type="button" data-q="¿Qué incluye?" data-r="La quinta completa: pileta de 8 x 4 m, quincho con parrilla y horno de barro, parque con arcos de fútbol y casa con cocina y 2 baños. Toallas, bebida y comida las traen ustedes.">¿Qué incluye?</button>
+    <button type="button" data-q="¿Cuántos podemos ir?" data-r="Hasta 30 personas, de 9 a 20 h. Va un solo grupo por día, así que la quinta queda para ustedes.">¿Cuántos podemos ir?</button>
+    <button type="button" data-q="¿Cómo se reserva?" data-r="Se escribe por WhatsApp con el día y cuántos son. La quinta confirma si está libre y cuánto sale, se deja una seña y el resto se paga al llegar.">¿Cómo se reserva?</button>
+    <button type="button" data-q="¿Y si llueve?" data-r="Si llueve, se cambia la fecha sin cargo.">¿Y si llueve?</button>
+  </div>
+  <form class="asis-form" id="asis-form" autocomplete="off">
+    <textarea id="asis-campo" rows="1" maxlength="700" placeholder="Escribí tu pregunta" aria-label="Escribí tu pregunta"></textarea>
+    <button type="submit" class="asis-enviar" id="asis-enviar" aria-label="Enviar"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 20.85 12 3.4 3.6 3.39 10.13 15.85 12 3.39 13.87z"/></svg></button>
+  </form>
+  <p class="asis-pie">Quinta de ejemplo: las respuestas las genera una IA. En tu web contesta con tus datos.</p>
+</div>
+<script src="script.js?v=1"></script>
+<script src="asistente.js?v=2"></script>
+</body>
+</html>
