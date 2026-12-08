@@ -1,0 +1,121 @@
+/* Pino y brasa: verde azulado, cobre y niebla. Newsreader + Work Sans */
+:root{
+  --fondo:#f4f2ec; --tinta:#17211f; --gris:#4b5754;
+  --marca:#a24a1c; --marca-osc:#143233; --suave:#e5e6da;
+  --hh:60px;
+  --display:'Newsreader',Georgia,serif;
+  --texto:'Work Sans',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hh)}
+body{font:500 17px/1.6 var(--texto);color:var(--tinta);background:var(--fondo);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:3px solid var(--marca);outline-offset:3px}
+
+/* Encabezado: sólido, vidrio al scrollear, sin botón de contacto (11/11 y 20/11) */
+.top{position:fixed;inset:0 0 auto 0;height:var(--hh);z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:var(--marca-osc);color:#fff;transition:background .25s}
+.top.scrolled{background:rgba(20,50,51,.72);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
+.marca{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;min-height:44px;font:500 24px/1 var(--display);color:inherit;text-decoration:none;margin-right:12px}
+.nav{display:flex;gap:24px}
+.nav a{color:inherit;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.6);color:#fff;font:600 15px var(--texto);padding:0 16px;height:44px;border-radius:8px;cursor:pointer}
+@media (max-width:900px){
+  .menu-btn{display:block}
+  .nav{position:fixed;inset:var(--hh) 0 auto 0;flex-direction:column;gap:0;padding:8px 20px 20px;background:var(--marca-osc);display:none}
+  .nav.open{display:flex}
+  .nav a{padding:6px 0;font-size:18px}
+}
+
+/* Secciones a pantalla completa */
+.sec{min-height:100svh;padding:calc(var(--hh) + 32px) 20px 56px;display:flex;align-items:center}
+.wrap{width:100%;max-width:1120px;margin:0 auto}
+.pre{font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--marca);margin-bottom:12px}
+h2{font:500 clamp(32px,5vw,56px)/1.08 var(--display);max-width:20ch;text-wrap:balance}
+.sub{margin:16px 0 24px;color:var(--gris);max-width:52ch}
+.nota{margin-top:18px;font-size:14px;max-width:64ch}
+
+/* Portada: portada.jpg de 1200 px o más, distinta de la del cierre */
+.portada{position:relative;color:#fff;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.55)),url(portada.jpg) center/cover no-repeat}
+.portada-in{width:100%;max-width:1120px;margin:0 auto}
+.lugar{font-weight:700;font-size:14px;letter-spacing:.16em;text-transform:uppercase}
+h1{font:500 clamp(36px,min(7vw,8.5svh),76px)/1.04 var(--display);max-width:18ch;text-wrap:balance;margin:10px 0 16px}
+.bajada{max-width:46ch;font-size:19px}
+.ctas{margin-top:28px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;background:var(--marca);color:#fff;border:2px solid var(--marca);border-radius:8px;font:700 17px var(--texto);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--marca-osc);border-color:var(--marca-osc)}
+.btn-grande{min-height:58px;font-size:18px}
+
+.ad{max-width:560px;margin-top:24px}
+.ad figcaption{margin-top:10px;color:var(--gris);font-size:15px}
+
+/* Cierre con foto real de fondo (26/11), cierre.jpg de 1200 px o más, y pie modelo 25/11 adentro */
+.cierre{position:relative;flex-direction:column;justify-content:center;color:#fff;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.7)),url(cierre.jpg) center/cover no-repeat}
+.cierre .sub,.cierre .nota{color:rgba(255,255,255,.88)}
+.cierre .muestra{margin-top:28px;font-size:14px}
+.pie{margin-top:56px;padding-top:18px;border-top:1px solid rgba(255,255,255,.3);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px}
+.pie a{color:inherit;display:inline-block;padding:12px 4px;margin:-12px -4px}
+
+/* Botón flotante: aparece al salir el de la portada y se esconde en el cierre */
+.flotante{position:fixed;right:16px;bottom:16px;z-index:15;min-height:52px;padding:0 22px;display:inline-flex;align-items:center;border-radius:8px;background:var(--marca);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transform:translateY(12px);transition:.25s}
+.flotante.on{opacity:1;pointer-events:auto;transform:none}
+
+[hidden]{display:none!important}
+.datos{list-style:none;display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.45)}
+.datos b{display:block;font:500 clamp(24px,7.5vw,30px)/1.1 var(--display);white-space:nowrap}
+h3{font:500 28px/1.15 var(--display);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.chips button{min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--marca-osc);background:none;color:var(--marca-osc);font:600 16px var(--texto);cursor:pointer}
+.chips button[aria-selected="true"]{background:var(--marca-osc);color:#fff}
+.panel{display:grid;gap:20px;grid-template-columns:1.5fr 1fr;align-items:center}
+.panel img,.dos>img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px}
+.lista{list-style:none}
+.lista li{padding:12px 0;border-bottom:1px solid #d3d5c6}
+.dos{display:grid;gap:40px;grid-template-columns:1fr 1fr;align-items:center}
+.verde{background:var(--marca-osc);color:#fff}
+.verde .pre{color:#f0b48c}
+.usos{margin-top:24px}
+.usos dt{font:500 24px/1.2 var(--display);margin-top:18px}
+.usos dd{color:#d3e0df}
+.arena{background:var(--suave)}
+.form>label{display:block;font-weight:600;margin:18px 0 6px}
+.form h2+label{margin-top:24px}
+.form input[type=date],.form input[type=number]{width:100%;min-height:52px;padding:0 16px;border:2px solid #b4b9a8;border-radius:12px;background:#fff;font:500 17px var(--texto);color:var(--tinta)}
+.vista{text-align:center}
+.vista-t{font-weight:600;margin-bottom:14px}
+.globo{text-align:left;background:#d9fdd3;color:#111;border-radius:16px 16px 4px 16px;padding:18px 20px;margin:0 auto 24px;max-width:420px;min-height:120px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+@media (max-width:900px){
+  .panel,.dos{grid-template-columns:1fr;gap:20px}
+  .portada .ctas .btn,.vista .btn,.cierre .btn{width:100%}
+  .datos{justify-content:space-between;gap:12px;flex-wrap:nowrap;font-size:14px;text-align:center}
+  .cierre,.pie{text-align:center;justify-content:center}
+  .cierre h2,.cierre .sub,.cierre .nota{margin-inline:auto}
+  .vista-t{text-align:left}
+  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .chips button{width:100%;justify-content:center;padding:0 4px;font-size:15px}
+}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.angosto{max-width:760px}
+.faq{margin-top:28px;border-top:1px solid #c9ccbd}
+.faq details{border-bottom:1px solid #c9ccbd}
+.faq summary{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;font-weight:600;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font:500 30px/1 var(--display);color:var(--marca)}
+.faq details[open] summary::after{content:'−'}
+.faq p{padding:0 0 18px;color:var(--gris);max-width:58ch}
+.fechas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.fechas label{display:block;font-weight:600;margin-bottom:6px}
+.fechas div{min-width:0}
+@media (max-width:360px){.fechas{grid-template-columns:1fr}}
+
+/* Velo de portada: texto blanco legible sobre el cielo claro */
+.portada{background-image:linear-gradient(90deg,rgba(0,0,0,.66),rgba(0,0,0,.6) 55%,rgba(0,0,0,.25)),url(portada.jpg)}
+/* Celular vertical: la cabaña entra entera, abajo a la izquierda; arriba sigue el color del cielo */
+@media (max-width:600px) and (orientation:portrait){
+  .portada{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.56) 70%,rgba(0,0,0,.5)),linear-gradient(#8fa9c0 22%,rgba(143,169,192,0) 40%),url(portada.jpg) left bottom/auto 78% no-repeat #8fa9c0}
+}
+/* Escritorio y notebook baja: título, pestañas y foto entran enteros */
+@media (min-width:901px){
+  #cabanas h2{max-width:none;font-size:clamp(32px,min(4vw,7svh),52px)}
+  .panel img{aspect-ratio:auto;height:min(460px,calc(100svh - 340px));min-height:240px}
+}
