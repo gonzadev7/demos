@@ -1,0 +1,106 @@
+/* Dirección: cálido orgánico, bordó rosado + salvia + crema (feed de @psicobelenferrari) */
+:root{
+  --fondo:#f5efe6; --tinta:#2e2523; --gris:#62564f;
+  --marca:#8b5a52; --marca-osc:#6f443d; --salvia:#8a9e85; --suave:#e9dfd0;
+  --hh:60px;
+  --display:'Cormorant Garamond',Georgia,serif;
+  --texto:'Karla',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hh)}
+body{font:400 18px/1.6 var(--texto);color:var(--tinta);background:var(--fondo);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:3px solid var(--marca);outline-offset:3px}
+
+.top{position:fixed;inset:0 0 auto 0;height:var(--hh);z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:var(--marca);color:#fff;transition:background .25s}
+.top.scrolled{background:rgba(139,90,82,.66);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.marca{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;min-height:44px;font:500 28px/1 var(--display);color:inherit;text-decoration:none;margin-right:12px}
+.nav{display:flex;gap:24px}
+.nav a{color:inherit;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.7);color:#fff;font:600 15px var(--texto);padding:0 16px;height:44px;border-radius:999px;cursor:pointer}
+@media (max-width:900px){
+  .menu-btn{display:block}
+  .nav{position:fixed;inset:var(--hh) 0 auto 0;flex-direction:column;gap:0;padding:8px 20px 20px;background:var(--marca);display:none}
+  .nav.open{display:flex}
+  .nav a{padding:6px 0;font-size:18px}
+}
+
+.sec{min-height:100svh;padding:calc(var(--hh) + 32px) 20px 56px;display:flex;align-items:center}
+.wrap{width:100%;max-width:1120px;margin:0 auto}
+.pre{font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--marca);margin-bottom:12px}
+h2{font:500 clamp(34px,5vw,58px)/1.06 var(--display);max-width:20ch;text-wrap:balance}
+.sub{margin:16px 0 24px;color:var(--gris);max-width:52ch}
+.nota{margin-top:18px;font-size:14px;max-width:64ch}
+
+/* Portada: foto real de ella. Celular: arriba a lo ancho. Escritorio: media pantalla en arco */
+.portada{position:relative;color:#fff;background:var(--marca-osc);overflow:hidden}
+.portada{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:var(--hh) 0 40px}
+.foto-real{width:100%;height:38svh;min-height:240px;object-fit:cover;object-position:50% 18%}
+.portada-in{width:100%;max-width:1120px;margin:0 auto;padding:24px 20px 0}
+.lugar{font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+h1{font:500 clamp(38px,min(7vw,9svh),78px)/1.02 var(--display);max-width:16ch;text-wrap:balance;margin:10px 0 16px}
+.bajada{max-width:46ch;font-size:19px}
+.ctas{margin-top:24px}
+.datos{list-style:none;margin-top:28px;display:grid;gap:10px;font-size:14px}
+.datos b{display:block;font-size:16px}
+.datos li{padding-left:12px;border-left:2px solid rgba(255,255,255,.55);line-height:1.3}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;background:var(--marca);color:#fff;border:2px solid var(--marca);border-radius:999px;font:700 17px var(--texto);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--marca-osc);border-color:var(--marca-osc)}
+.portada .btn{background:#fff;color:var(--marca-osc);border-color:#fff}
+.portada .btn:hover{background:var(--suave);border-color:var(--suave)}
+.btn-grande{min-height:58px;font-size:18px}
+
+@media (min-width:900px){
+  .portada{background:var(--fondo);color:var(--tinta)}
+  .foto-real{position:static;grid-area:foto;width:min(100%,520px);height:auto;min-height:0;aspect-ratio:1;border-radius:260px 260px 24px 24px;object-position:50% 20%;justify-self:end}
+  .portada{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"txt foto";align-items:center;column-gap:48px;padding-top:calc(var(--hh) + 32px);padding-bottom:56px;padding-left:max(20px,calc((100vw - 1120px)/2));padding-right:max(20px,calc((100vw - 1120px)/2))}
+  .portada-in{grid-area:txt;max-width:none;padding:0}
+  .lugar{color:var(--marca)}
+  .portada .btn{background:var(--marca);color:#fff;border-color:var(--marca)}
+  .portada .btn:hover{background:var(--marca-osc);border-color:var(--marca-osc)}
+  .datos{grid-template-columns:repeat(3,1fr);gap:16px}
+  .datos li{border-left-color:var(--salvia)}
+}
+
+/* Temas: índice con panel */
+.temas{background:var(--fondo)}
+.indice{display:grid;gap:20px;margin-top:28px}
+.lista{display:grid;gap:8px}
+.lista button{text-align:left;min-height:52px;padding:10px 18px;border:1px solid var(--marca);background:transparent;color:var(--marca-osc);font:600 17px var(--texto);border-radius:14px;cursor:pointer}
+.lista button[aria-selected=true]{background:var(--marca);color:#fff}
+.panel{background:var(--suave);border-radius:20px;padding:24px}
+.panel[hidden]{display:none}
+.cita{font:italic 400 clamp(22px,3vw,30px)/1.25 var(--display);color:var(--marca-osc);margin-bottom:14px}
+@media (min-width:900px){.indice{grid-template-columns:.9fr 1.1fr;align-items:start;gap:40px}.panel{padding:36px}}
+
+/* Sobre mí */
+.sobre{background:var(--salvia)}
+.sobre .pre{color:var(--tinta)}
+.sobre .sub{color:#2e2523}
+.sobre-grid{display:grid;gap:28px}
+.cv{display:grid;gap:0;background:var(--fondo);border-radius:20px;padding:8px 22px}
+.cv div{padding:14px 0;border-bottom:1px solid var(--suave)}
+.cv div:last-child{border-bottom:0}
+.cv dt{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--marca)}
+.cv dd{margin-top:2px}
+@media (min-width:900px){.sobre-grid{grid-template-columns:1fr 1fr;align-items:center;gap:56px}}
+
+/* Pasos */
+.pasos{background:var(--fondo)}
+.tres{list-style:none;display:grid;gap:18px;margin-top:28px}
+.tres li{border-top:2px solid var(--marca);padding-top:14px}
+.num{font:500 36px/1 var(--display);color:var(--marca)}
+.tres h3{font:500 28px/1.1 var(--display);margin:6px 0}
+.tres p{color:var(--gris)}
+@media (min-width:900px){.tres{grid-template-columns:repeat(3,1fr);gap:32px}}
+
+/* Cierre con foto real de fondo y pie adentro */
+.cierre{position:relative;flex-direction:column;justify-content:center;color:#fff;background:linear-gradient(rgba(40,24,22,.55),rgba(40,24,22,.78)),url(cierre.jpg) center/cover no-repeat}
+.cierre .sub,.cierre .nota{color:rgba(255,255,255,.9)}
+.cierre address{font-style:normal;margin-top:28px;line-height:1.7}
+.pie{margin-top:56px;padding-top:18px;border-top:1px solid rgba(255,255,255,.3);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px}
+.pie a{color:inherit}
+
+.flotante{position:fixed;right:16px;bottom:16px;z-index:15;min-height:52px;padding:0 22px;display:inline-flex;align-items:center;border-radius:999px;background:var(--marca);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transform:translateY(12px);transition:.25s}
+.flotante.on{opacity:1;pointer-events:auto;transform:none}
