@@ -1,0 +1,143 @@
+/* Campo Lindo Mercedes: casona de campo. Verde monte del logo, mostaza de la fachada, crema. Young Serif + Figtree */
+:root{
+  --fondo:#f6f0e2; --tinta:#1f2a1c; --gris:#55604f;
+  --marca:#3d5c2f; --marca-osc:#2b4321; --suave:#ebe2cc; --mostaza:#d9a124; --madera:#8a5a34;
+  --hh:60px;
+  --display:"Young Serif",Georgia,serif;
+  --texto:Figtree,system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hh)}
+body{font:400 17px/1.6 var(--texto);color:var(--tinta);background:var(--fondo);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:3px solid var(--marca);outline-offset:3px}
+
+/* Encabezado: sólido, vidrio al scrollear, sin botón de contacto (11/11 y 20/11) */
+.top{position:fixed;inset:0 0 auto 0;height:var(--hh);z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:var(--marca-osc);color:#fff;transition:background .25s}
+.top.scrolled{background:rgba(43,67,33,.66);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
+.marca{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;min-height:44px;font:400 24px/1 var(--display);color:inherit;text-decoration:none;margin-right:12px}
+.nav{display:flex;gap:24px}
+.nav a{color:inherit;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.6);color:#fff;font:600 15px var(--texto);padding:0 16px;height:44px;border-radius:999px;cursor:pointer}
+@media (max-width:900px){
+  .menu-btn{display:block}
+  .nav{position:fixed;inset:var(--hh) 0 auto 0;flex-direction:column;gap:0;padding:8px 20px 20px;background:var(--marca-osc);display:none}
+  .nav.open{display:flex}
+  .nav a{padding:6px 0;font-size:18px}
+}
+
+/* Secciones a pantalla completa */
+.sec{min-height:100svh;padding:calc(var(--hh) + 32px) 20px 56px;display:flex;align-items:center}
+.wrap{width:100%;max-width:1120px;margin:0 auto}
+.pre{font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--marca);margin-bottom:12px}
+h2{font:400 clamp(32px,5vw,56px)/1.08 var(--display);max-width:20ch;text-wrap:balance}
+.sub{margin:16px 0 24px;color:var(--gris);max-width:52ch}
+.nota{margin-top:18px;font-size:14px;max-width:64ch}
+
+/* Portada: portada.jpg de 1200 px o más, distinta de la del cierre */
+.portada{position:relative;color:#fff;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.55)),url(portada.jpg) center/cover no-repeat}
+.portada-in{width:100%;max-width:1120px;margin:0 auto}
+.lugar{font-weight:700;font-size:14px;letter-spacing:.16em;text-transform:uppercase}
+h1{font:400 clamp(38px,min(7vw,10svh),80px)/1.02 var(--display);max-width:15ch;text-wrap:balance;margin:10px 0 16px}
+.bajada{max-width:46ch;font-size:19px}
+.ctas{margin-top:28px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;background:var(--marca);color:#fff;border:2px solid var(--marca);border-radius:999px;font:700 17px var(--texto);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--marca-osc);border-color:var(--marca-osc)}
+.btn-grande{min-height:58px;font-size:18px}
+
+.ad{max-width:560px;margin-top:24px}
+.ad figcaption{margin-top:10px;color:var(--gris);font-size:15px}
+
+/* Cierre con foto real de fondo (26/11), cierre.jpg de 1200 px o más, y pie modelo 25/11 adentro */
+.cierre{position:relative;flex-direction:column;justify-content:center;color:#fff;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.7)),url(cierre.jpg) center/cover no-repeat}
+.cierre .sub,.cierre .nota{color:rgba(255,255,255,.88)}
+.cierre address{font-style:normal;margin-top:28px;line-height:1.7}
+.pie{margin-top:56px;padding-top:18px;border-top:1px solid rgba(255,255,255,.3);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px}
+.pie a{color:inherit}
+
+/* Botón flotante: aparece al salir el de la portada y se esconde en el cierre */
+.flotante{position:fixed;right:16px;bottom:16px;z-index:15;min-height:52px;padding:0 22px;display:inline-flex;align-items:center;border-radius:999px;background:var(--marca);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transform:translateY(12px);transition:.25s}
+.flotante.on{opacity:1;pointer-events:auto;transform:none}
+
+/* Portada: sello con el logo y datos rápidos dentro de la portada */
+.top{border-bottom:1px solid rgba(217,161,36,.55)}
+.sello{display:flex;align-items:center;gap:14px}
+.sello img{width:96px;height:96px;border-radius:50%;border:3px solid var(--fondo);box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.portada .lugar{color:#fff}
+.portada .btn{background:var(--mostaza);border-color:var(--mostaza);color:#1f2a1c}
+.portada .btn:hover{background:#c38e17;border-color:#c38e17}
+.datos{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.35);font-size:16px}
+.datos b{font:400 26px/1 var(--display);color:var(--mostaza);margin-right:6px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.pizarra{list-style:none;display:grid;gap:10px}
+.pizarra li{padding:10px 0 10px 30px;border-bottom:1px dashed #cdbf9f;position:relative}
+.pizarra li::before{content:"";position:absolute;left:4px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--mostaza)}
+.casona-fotos{position:relative;padding-bottom:70px}
+.casona-fotos img{border-radius:18px;object-fit:cover}
+.f-grande{width:88%;aspect-ratio:1}
+.f-chica{position:absolute;right:0;bottom:0;width:44%;aspect-ratio:1;border:6px solid var(--fondo)}
+.planes{background:var(--marca);color:#fff}
+.planes .pre{color:var(--mostaza)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 26px}
+.tabs button{min-height:48px;padding:0 24px;border-radius:999px;border:2px solid rgba(255,255,255,.55);background:none;color:#fff;font:700 16px var(--texto);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--mostaza);border-color:var(--mostaza);color:#1f2a1c}
+.panel{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:40px;align-items:center}
+.panel img{border-radius:18px;aspect-ratio:1;object-fit:cover;width:100%}
+.panel h3{font:400 clamp(26px,3vw,36px)/1.15 var(--display);margin-bottom:14px}
+.panel p{max-width:48ch;color:rgba(255,255,255,.9)}
+.panel .ideal{margin-top:16px;font-weight:700;color:var(--mostaza)}
+.campo-foto{border-radius:50% 50% 18px 18px;aspect-ratio:4/5;object-fit:cover;width:100%;max-width:460px}
+.juegos{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.juegos li{padding:10px 18px;border-radius:999px;background:var(--suave);font-weight:600}
+.reservar{background:var(--suave)}
+.pasos{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
+.pasos li{counter-increment:p;background:var(--fondo);border-radius:18px;padding:28px 24px;display:grid;gap:8px;border-top:4px solid var(--marca)}
+.pasos li::before{content:counter(p);font:400 44px/1 var(--display);color:var(--madera)}
+.pasos b{font-size:19px}
+.pasos span{color:var(--gris)}
+.cierre .llamado{text-align:center;display:flex;flex-direction:column;align-items:center}
+.cierre h2{max-width:none}
+.cierre .btn{background:var(--mostaza);border-color:var(--mostaza);color:#1f2a1c}
+.flotante{background:var(--mostaza);color:#1f2a1c}
+@media (max-width:900px){
+  .dos,.panel{grid-template-columns:1fr;gap:28px}
+  .pasos{grid-template-columns:1fr;gap:14px}
+  .pasos li{padding:18px 20px}
+  .pasos li::before{font-size:32px}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .marca{font-size:20px}
+  .sello img{width:72px;height:72px}
+  .portada-in,.cierre .llamado{text-align:center}
+  .sello{flex-direction:column;gap:10px}
+  .portada h1,.bajada{margin-left:auto;margin-right:auto}
+  .ctas .btn,.cierre .btn{width:100%}
+  .datos{justify-content:center;gap:8px 18px;margin-top:24px;font-size:14px}
+  .datos b{font-size:20px}
+  .casona-fotos{display:none}
+  .pizarra{gap:2px}.pizarra li{padding:7px 0 7px 26px}.pizarra li::before{top:15px}
+  .panel img{aspect-ratio:16/10}
+  .panel{gap:16px}
+  .tabs{margin:18px 0;justify-content:center}
+  .tabs button{flex:1 1 0;padding:0 10px}
+  .campo-foto{aspect-ratio:16/11;border-radius:18px}
+  .juegos{justify-content:center}
+}
+/* Escritorio: titular en 2 renglones; notebook bajo: la portada entra entera con los 4 datos (17/12) */
+@media (min-width:901px){.portada h1{max-width:20ch}}
+@media (min-width:901px) and (max-height:820px){
+  .portada{padding-top:calc(var(--hh) + 16px);padding-bottom:24px}
+  .sello img{width:72px;height:72px}
+  .portada h1{margin:6px 0 10px}
+  .datos{margin-top:20px;padding-top:14px}
+}
+/* Escritorio y notebook: las fotos protagonistas entran enteras en la pantalla también con poca altura (17/12) */
+@media (min-width:901px){
+  .casona-fotos{width:min(100%,calc((100svh - var(--hh) - 170px) / .88));margin-left:auto;position:sticky;top:calc(var(--hh) + 24px);align-self:start}
+  .panel img{width:min(100%,calc(100svh - var(--hh) - 290px));min-width:240px;justify-self:center}
+  .campo-foto{width:min(100%,460px,calc((100svh - var(--hh) - 110px) * .8));justify-self:center;margin:0 auto}
+}
+/* Lo oculto con hidden queda oculto aunque tenga display propio (pestañas de Planes, 17/12) */
+[hidden]{display:none!important}
