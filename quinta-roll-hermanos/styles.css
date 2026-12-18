@@ -1,0 +1,138 @@
+/* Quinta Roll Hermanos · "noche de fiesta": rojo de la casa, azul noche de las luces del salón, crema. Gabarito + Work Sans */
+:root{
+  --fondo:#f6efe4; --tinta:#1b1d2e; --gris:#55576a;
+  --marca:#a3302a; --marca-osc:#7c211d; --noche:#151a33; --neon:#7f9bff; --suave:#ead9c4;
+  --hh:64px;
+  --display:'Gabarito',system-ui,sans-serif;
+  --texto:'Work Sans',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hh)}
+body{font:400 17px/1.6 var(--texto);color:var(--tinta);background:var(--fondo);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:3px solid var(--neon);outline-offset:3px}
+
+/* Encabezado: sólido en el rojo de la casa, vidrio al scrollear */
+.top{position:fixed;inset:0 0 auto 0;height:var(--hh);z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:var(--marca-osc);color:#fff;border-bottom:1px solid rgba(255,255,255,.18);transition:background .25s}
+.top.scrolled{background:rgba(124,33,29,.8);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
+.marca{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;min-height:44px;font:800 22px/1 var(--display);letter-spacing:-.01em;color:inherit;text-decoration:none;margin-right:12px}
+.nav{display:flex;gap:26px}
+.nav a{color:inherit;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{color:#ffd9d4}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.6);color:#fff;font:600 15px var(--texto);padding:0 16px;height:44px;border-radius:999px;cursor:pointer}
+@media (max-width:900px){
+  .menu-btn{display:block}
+  .nav{position:fixed;inset:var(--hh) 0 auto 0;flex-direction:column;gap:0;padding:8px 20px 20px;background:var(--marca-osc);display:none}
+  .nav.open{display:flex}
+  .nav a{padding:6px 0;font-size:18px}
+}
+
+/* Secciones a pantalla completa (sin scroll-snap) */
+.sec{min-height:100svh;padding:calc(var(--hh) + 32px) 20px 56px;display:flex;align-items:center}
+.wrap{width:100%;max-width:1160px;margin:0 auto}
+.pre{font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--marca);margin-bottom:12px}
+h2{font:800 clamp(32px,5vw,58px)/1.04 var(--display);letter-spacing:-.02em;max-width:18ch;text-wrap:balance}
+h3{font:700 21px/1.2 var(--display)}
+.sub{margin:16px 0 24px;color:var(--gris);max-width:52ch;font-size:18px}
+.nota{margin-top:18px;font-size:14px;max-width:64ch}
+figure img{border-radius:14px;width:100%;object-fit:cover}
+figcaption{margin-top:10px;color:var(--gris);font-size:15px}
+
+/* Portada */
+.portada{position:relative;color:#fff;background:linear-gradient(180deg,rgba(21,26,51,.35),rgba(21,26,51,.78)),url(portada.jpg) center/cover no-repeat;align-items:flex-end}
+.portada-in{width:100%;max-width:1160px;margin:0 auto}
+.lugar{font-weight:700;font-size:14px;letter-spacing:.16em;text-transform:uppercase}
+h1{font:800 clamp(40px,min(7.2vw,10svh),86px)/1 var(--display);letter-spacing:-.025em;max-width:14ch;text-wrap:balance;margin:10px 0 16px}
+.bajada{max-width:44ch;font-size:19px}
+.ctas{margin-top:26px}
+.datos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border-top:1px solid rgba(255,255,255,.35)}
+.datos li{padding:16px 18px 0 0;display:flex;flex-direction:column}
+.datos b{font:700 22px/1.2 var(--display)}
+.datos span{font-size:15px;opacity:.9}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;background:var(--marca);color:#fff;border:2px solid var(--marca);border-radius:999px;font:700 17px var(--texto);text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:var(--marca-osc);border-color:var(--marca-osc)}
+.btn-claro{background:#fff;color:var(--noche);border-color:#fff}
+.btn-claro:hover{background:var(--suave);border-color:var(--suave)}
+.btn-grande{min-height:58px;font-size:18px}
+
+/* Salón: fondo azul noche, como sus luces */
+.salon{background:var(--noche);color:#fff}
+.salon .pre{color:var(--neon)}
+.salon .sub{color:rgba(255,255,255,.8)}
+.dos{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
+.lista{list-style:none;display:grid;gap:10px}
+.lista li{padding-left:22px;position:relative}
+.lista li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--neon);box-shadow:0 0 12px var(--neon)}
+.fotos-salon{display:grid;gap:16px}
+.fotos-salon .f-grande img{aspect-ratio:16/9}
+.fotos-salon .f-chica{width:78%;margin-left:auto}
+.fotos-salon .f-chica img{aspect-ratio:16/8}
+
+/* Parque y pileta */
+.afuera .par{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px}
+.afuera .par img{aspect-ratio:16/10}
+.afuera .par img[src^="f10"]{object-position:8% 78%}
+
+/* Festejos: rojo de la casa */
+.festejos{background:var(--marca);color:#fff}
+.festejos .pre{color:#ffd9d4}
+.festejos .sub{color:rgba(255,255,255,.88)}
+.fotos-fiesta{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fotos-fiesta img{aspect-ratio:3/4;max-height:70svh}
+.fotos-fiesta figure:last-child{margin-top:48px}
+
+/* Cómo reservar */
+.reservar{background:var(--suave)}
+.pasos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
+.pasos li{background:var(--fondo);border-radius:16px;padding:28px 24px;border-top:4px solid var(--marca)}
+.num{display:inline-flex;width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center;background:var(--noche);color:#fff;font:800 20px var(--display);margin-bottom:14px}
+.pasos p{color:var(--gris);margin-top:8px}
+
+/* Cierre con foto real de fondo, pie modelo 25/11 adentro */
+.cierre{position:relative;flex-direction:column;justify-content:center;color:#fff;background:linear-gradient(rgba(21,26,51,.55),rgba(21,26,51,.8)),url(cierre.jpg) center/cover no-repeat}
+.cierre .wrap{text-align:center}
+.cierre h2{margin:0 auto}
+.cierre .sub,.cierre .nota{color:rgba(255,255,255,.88);margin-left:auto;margin-right:auto}
+.cierre address{font-style:normal;margin-top:28px;line-height:1.7}
+.pie{margin-top:56px;padding-top:18px;border-top:1px solid rgba(255,255,255,.3);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px;text-align:left}
+.pie a{color:inherit}
+
+/* Botón flotante: aparece al salir el de la portada y se esconde en el cierre */
+.flotante{position:fixed;right:16px;bottom:16px;z-index:15;min-height:52px;padding:0 22px;display:inline-flex;align-items:center;border-radius:999px;background:var(--marca);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transform:translateY(12px);transition:.25s}
+.flotante.on{opacity:1;pointer-events:auto;transform:none}
+
+@media (max-width:900px){
+  .dos{grid-template-columns:1fr;gap:28px}
+  .pasos{grid-template-columns:1fr;gap:14px;margin-top:20px}
+  .pasos li{padding:18px 18px}
+  .num{width:38px;height:38px;font-size:18px;margin-bottom:8px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .sub{font-size:17px}
+  .portada-in,.texto,.afuera .wrap,.reservar .wrap{text-align:center}
+  .portada h1,.bajada,.texto h2,.texto .sub,.afuera h2,.afuera .sub,.reservar h2{margin-left:auto;margin-right:auto}
+  .btn{width:100%}
+  .datos{grid-template-columns:1fr 1fr 1fr;margin-top:28px}
+  .datos li{padding:12px 6px 0}
+  .datos b{font-size:18px}
+  .datos span{font-size:13px}
+  .lista{justify-items:center}
+  .fotos-salon .f-chica{display:none}
+  .afuera .par{grid-template-columns:1fr 1fr;gap:10px}
+  .afuera .par img{aspect-ratio:4/5}
+  .afuera .par figcaption{font-size:13px;line-height:1.3}
+  .fotos-fiesta img{max-height:38svh}
+  .fotos-fiesta figure:last-child{margin-top:24px}
+  .pasos li{text-align:left}
+  .pie{justify-content:center;text-align:center}
+}
+
+/* Notebook de poca altura: que cada sección entre en una pantalla */
+@media (min-width:901px){
+  .fotos-salon .f-grande img{max-height:calc(56svh - 40px)}
+  .fotos-salon .f-chica img{max-height:calc(36svh - 40px)}
+  .afuera .par img{max-height:calc(100svh - 400px)}
+  .fotos-fiesta img{max-height:calc(100svh - 230px)}
+}
