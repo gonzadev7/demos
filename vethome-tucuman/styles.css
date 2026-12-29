@@ -1,0 +1,139 @@
+/* Vet Home · moderno con contraste: azul marino y celeste del logo, hueso. Sora + Instrument Sans */
+:root{
+  --fondo:#f6f4ef; --tinta:#14213a; --gris:#4c5770;
+  --marca:#1c3d7a; --marca-osc:#10264f; --celeste:#7fb2ec; --celeste-claro:#dcebfb; --suave:#e7edf6;
+  --hh:64px;
+  --display:'Sora',system-ui,sans-serif;
+  --texto:'Instrument Sans',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hh)}
+body{font:400 17px/1.6 var(--texto);color:var(--tinta);background:var(--fondo);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:3px solid var(--celeste);outline-offset:3px}
+
+/* Encabezado: sólido, vidrio al scrollear, sin botón de contacto (11/11 y 20/11) */
+.top{position:fixed;inset:0 0 auto 0;height:var(--hh);z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:var(--marca-osc);color:#fff;border-bottom:1px solid rgba(127,178,236,.55);transition:background .25s}
+.top.scrolled{background:rgba(16,38,79,.78);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
+.marca{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;min-height:44px;font:700 22px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;color:inherit;text-decoration:none;margin-right:12px}
+.nav{display:flex;gap:24px}
+.nav a{color:inherit;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{color:var(--celeste)}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.6);color:#fff;font:600 15px var(--texto);padding:0 16px;height:44px;border-radius:999px;cursor:pointer}
+@media (max-width:980px){
+  .menu-btn{display:block}
+  .nav{position:fixed;inset:var(--hh) 0 auto 0;flex-direction:column;gap:0;padding:8px 20px 20px;background:var(--marca-osc);display:none}
+  .nav.open{display:flex}
+  .nav a{padding:6px 0;font-size:18px}
+}
+
+/* Secciones a pantalla completa */
+.sec{min-height:100svh;padding:calc(var(--hh) + 32px) 20px 56px;display:flex;align-items:center}
+.wrap{width:100%;max-width:1120px;margin:0 auto}
+.pre{font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--marca);margin-bottom:12px}
+h2{font:700 clamp(30px,4.6vw,52px)/1.1 var(--display);letter-spacing:-.02em;max-width:20ch;text-wrap:balance;color:var(--marca-osc)}
+h3{font:600 21px/1.25 var(--display);color:var(--marca-osc)}
+.sub{margin:16px 0 0;color:var(--gris);max-width:52ch}
+.nota{margin-top:18px;font-size:14px;max-width:64ch}
+
+/* Portada: foto de Maps de 1600 px */
+.portada{position:relative;color:#fff;background:linear-gradient(90deg,#10264f 0%,#10264f 50%,rgba(16,38,79,.55) 62%,rgba(16,38,79,.05) 100%),url(portada.jpg) right 20%/50% auto no-repeat,#10264f}
+.portada-in{width:100%;max-width:1120px;margin:0 auto}
+.firma{display:flex;align-items:center;gap:14px;margin-bottom:22px;font-size:15px;line-height:1.4}
+.perfil{width:84px;height:84px;border-radius:50%;border:3px solid var(--celeste);background:#fff;flex:none}
+.lugar{font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--celeste)}
+h1{font:700 clamp(34px,min(6vw,8.5svh),70px)/1.05 var(--display);letter-spacing:-.025em;max-width:16ch;text-wrap:balance;margin:10px 0 16px}
+.bajada{max-width:44ch;font-size:19px;color:rgba(255,255,255,.92)}
+.ctas{margin-top:26px}
+.datos{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:34px;padding-top:20px;border-top:1px solid rgba(127,178,236,.45);max-width:640px}
+.datos li{display:flex;flex-direction:column;font-size:14px;color:rgba(255,255,255,.85)}
+.datos b{font:600 16px var(--display);color:#fff}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:var(--celeste);color:var(--marca-osc);border:2px solid var(--celeste);border-radius:14px;font:700 17px var(--texto);text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s}
+.btn:hover{background:#fff;border-color:#fff}
+.btn-grande{min-height:58px;font-size:18px}
+
+/* Por qué en casa */
+.dos{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.fotos-casa{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fotos-casa figure:last-child{margin-top:48px}
+.fotos-casa img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px}
+.fotos-casa figcaption{margin-top:8px;font-size:14px;color:var(--gris)}
+
+/* Servicios: índice + panel */
+.servicios{background:var(--suave)}
+.indice{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 22px}
+.indice button{min-height:48px;padding:10px 18px;border:2px solid var(--marca);background:transparent;color:var(--marca);border-radius:14px;font:600 15px/1.3 var(--texto);cursor:pointer;text-align:left}
+.indice button[aria-selected="true"]{background:var(--marca);color:#fff}
+.panel{display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:center;background:#fff;border-radius:22px;padding:24px;box-shadow:0 10px 30px rgba(16,38,79,.08)}
+.panel img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px}
+.panel p{margin:10px 0 14px;color:var(--gris);max-width:52ch}
+.panel ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.panel li{background:var(--celeste-claro);color:var(--marca-osc);font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px}
+
+/* El veterinario */
+.veterinario{background:var(--marca-osc);color:#fff}
+.veterinario h2{color:#fff}
+.veterinario .pre{color:var(--celeste)}
+.veterinario .sub{color:rgba(255,255,255,.82)}
+.cv{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:32px 0}
+.cv li{border:1px solid rgba(127,178,236,.45);border-radius:16px;padding:16px 18px;font:600 18px/1.3 var(--display)}
+.cv span{display:block;font:600 13px var(--texto);letter-spacing:.14em;text-transform:uppercase;color:var(--celeste);margin-bottom:6px}
+blockquote{max-width:60ch;font-size:19px;line-height:1.55;color:rgba(255,255,255,.9);border-left:3px solid var(--celeste);padding-left:18px}
+
+/* Pasos en numerales romanos */
+.pasos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:30px 0 24px}
+.pasos li{background:#fff;border-radius:20px;padding:24px;border-top:4px solid var(--celeste)}
+.pasos span{display:block;font:700 30px/1 var(--display);color:var(--celeste);margin-bottom:12px}
+.pasos p{margin-top:8px;color:var(--gris)}
+.aviso{max-width:70ch;background:var(--celeste-claro);border-radius:16px;padding:16px 20px;color:var(--marca-osc)}
+
+/* Cierre con foto real de fondo y pie modelo 25/11 adentro */
+.cierre{position:relative;flex-direction:column;justify-content:center;color:#fff;background:linear-gradient(rgba(16,38,79,.62),rgba(16,38,79,.86)),url(cierre.jpg) 50% 35%/cover no-repeat}
+.cierre h2{color:#fff}
+.cierre .sub,.cierre .nota{color:rgba(255,255,255,.88)}
+.cierre .btn{margin-top:26px}
+.cierre address{font-style:normal;margin-top:28px;line-height:1.7}
+.pie{margin-top:56px;padding-top:18px;border-top:1px solid rgba(255,255,255,.3);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px}
+.pie a{color:inherit}
+
+/* Botón flotante: aparece al salir el de la portada y se esconde en el cierre */
+.flotante{position:fixed;right:16px;bottom:16px;z-index:15;min-height:52px;padding:0 22px;display:inline-flex;align-items:center;border-radius:14px;background:var(--celeste);color:var(--marca-osc);font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(16,38,79,.3);opacity:0;pointer-events:none;transform:translateY(12px);transition:.25s}
+.flotante.on{opacity:1;pointer-events:auto;transform:none}
+
+@media (max-width:900px){
+  .dos{grid-template-columns:1fr;gap:28px}
+  .fotos-casa figure:last-child{margin-top:28px}
+  .cv{grid-template-columns:1fr 1fr}
+  .pasos{grid-template-columns:1fr}
+  .panel{grid-template-columns:1fr;gap:18px}
+  .panel img{aspect-ratio:16/10}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .portada{background:linear-gradient(rgba(16,38,79,.6),rgba(16,38,79,.88)),url(portada.jpg) 50% 62%/cover no-repeat}
+  .portada-in,.cierre .llamado{text-align:center}
+  .firma{justify-content:center;text-align:left}
+  .perfil{width:72px;height:72px}
+  h1,.bajada{margin-left:auto;margin-right:auto}
+  .btn{width:100%}
+  .datos{justify-content:center;gap:10px 20px;margin-top:26px}
+  .datos li{align-items:center;text-align:center}
+  .fotos-casa img{aspect-ratio:4/5}
+  .indice{flex-direction:column}
+  .indice button{width:100%}
+  .panel{padding:16px}
+  .panel img{aspect-ratio:16/9}
+  .pasos li{padding:18px}
+  .cv li{font-size:16px}
+  .pie{justify-content:center;text-align:center}
+  .flotante{left:16px;justify-content:center}
+}
+/* Cierre en tablet y escritorio: la foto es vertical; se encuadra la cara del gato */
+@media (min-width:601px){
+  .cierre{background-position:50% 50%,60% 12%}
+}
+/* Celulares chicos: "Anestesiología" no entra en dos columnas */
+@media (max-width:380px){
+  .cv{grid-template-columns:1fr}
+}
