@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231f5fa8'/%3E%3Ccircle cx='22' cy='21' r='7' fill='%235fa126'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 
@@ -92,6 +92,7 @@
       <li><h3>Solo con turno</h3><p>De lunes a viernes, de 9 a 20 h. El horario que elegís queda reservado para vos.</p></li>
       <li><h3>Para grandes y chicos</h3><p>También atiendo a los más chicos. Si el turno es para otra persona, lo sacás vos por ella.</p></li>
     </ol>
+    <div class="duda" id="duda"><p><b>¿Te quedó una duda?</b> El asistente de la web te contesta en el momento, a cualquier hora.</p><button type="button" class="btn" data-asistente>Preguntale al asistente</button></div>
   </div>
 </section>
 
@@ -130,6 +131,38 @@
 </main>
 
 <a class="flotante" id="flotante" href="#turno">Elegí tu turno</a>
-<script src="script.js?v=2"></script>
+<div class="asis-teaser" id="asis-teaser" hidden>
+  <button type="button" class="asis-teaser-t" data-asistente>
+    <b>Respondo consultas las 24 h</b>
+    <span>Horarios, qué atiende, cómo es la visita.</span>
+  </button>
+  <button type="button" class="asis-teaser-x" id="asis-teaser-x" aria-label="Cerrar el aviso">&times;</button>
+</div>
+<button type="button" class="asis-fab" id="asis-fab" data-asistente aria-controls="asis" aria-expanded="false" aria-label="Abrir el asistente">
+  <span class="asis-emoji" aria-hidden="true">🦶</span>
+  <span class="asis-cierra" aria-hidden="true">&times;</span>
+  <span class="asis-txt">Preguntale a la IA</span>
+</button>
+<div class="asis" id="asis" role="dialog" aria-label="Asistente de Priscila" hidden>
+  <header class="asis-bar">
+    <img class="asis-av" src="priscila.jpg" alt="" width="42" height="42">
+    <div class="asis-quien"><b>Asistente de Priscila</b><small>Asistente virtual · responde al instante</small></div>
+    <button type="button" class="asis-x" id="asis-x" aria-label="Cerrar el asistente">&times;</button>
+  </header>
+  <div class="asis-lista" id="asis-lista" role="log" aria-live="polite"></div>
+  <div class="asis-chips" id="asis-chips">
+    <button type="button" data-q="¿Cómo saco turno?">¿Cómo saco turno?</button>
+    <button type="button" data-q="¿Vas a mi casa?">¿Vas a mi casa?</button>
+    <button type="button" data-q="¿Atendés pie diabético?">¿Atendés pie diabético?</button>
+    <button type="button" data-q="¿Qué días atendés?">¿Qué días atendés?</button>
+  </div>
+  <form class="asis-form" id="asis-form" autocomplete="off">
+    <textarea id="asis-campo" rows="1" maxlength="700" placeholder="Escribí tu pregunta" aria-label="Escribí tu pregunta"></textarea>
+    <button type="submit" class="asis-enviar" id="asis-enviar" aria-label="Enviar"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 20.85 12 3.4 3.6 3.39 10.13 15.85 12 3.39 13.87z"/></svg></button>
+  </form>
+  <p class="asis-pie">Versión de prueba: las respuestas las genera una IA con los datos de Priscila. No reemplaza la consulta.</p>
+</div>
+<script src="script.js?v=6"></script>
+<script src="asistente.js?v=2"></script>
 </body>
 </html>

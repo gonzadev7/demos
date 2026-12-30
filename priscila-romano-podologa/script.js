@@ -95,13 +95,17 @@
     if(e.target.closest('[data-wa]')){e.preventDefault();$('nota-wa').hidden=false}
   });
 
-  // Botón flotante: escondido en la portada, el turnero y el cierre
+  // Botón flotante: escondido en la portada, el motivo (ya tiene su botón), el turnero y el cierre
   var fl=$('flotante'),vistos={};
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(en){
       en.forEach(function(x){vistos[x.target.id]=x.isIntersecting});
-      fl.classList.toggle('on',!vistos['cta-portada']&&!vistos.turnero&&!vistos.contacto);
+      var on=!vistos['cta-portada']&&!vistos.turnero&&!vistos.contacto&&!vistos.duda&&!vistos['p-turno'];
+      fl.classList.toggle('on',on);
+      document.documentElement.classList.toggle('sin-globo',!!(vistos.duda||vistos.turnero||vistos.contacto));
+      // El botón del asistente se achica para convivir con el de turno y no tapar el cierre
+      $('asis-fab').classList.toggle('compacto',on||!!vistos['p-turno']||!!vistos.contacto||!!vistos.turnero||!!vistos.duda);
     });
-    ['cta-portada','turnero','contacto'].forEach(function(id){io.observe($(id))});
+    ['cta-portada','p-turno','turnero','duda','contacto'].forEach(function(id){io.observe($(id))});
   }
 })();
